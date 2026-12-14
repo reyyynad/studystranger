@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StudyStranger</title>
+<meta name="description" content="StudyStranger: get paired with a student who's studying right now. Share what you'll finish, focus together until the timer ends, then check in.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='32' cy='50' r='22' fill='%23f2b632' stroke='%2322262e' stroke-width='7'/%3E%3Ccircle cx='68' cy='50' r='22' fill='%23e0392d' stroke='%2322262e' stroke-width='7'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=1">
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+
+<div id="focus">
+  <p id="fnet" class="netwarn" hidden>Connection lost, trying again…</p>
+  <div id="fview"></div>
+</div>
+
+<footer class="band foot-credit">Made by <a class="byline" href="https://renad-elsafi-portfolio.vercel.app/" target="_blank" rel="noopener">Renad Elsafi <svg viewBox="0 0 24 22" aria-hidden="true"><path d="M12 20.5C5 15.6 1.5 12 1.5 7.3 1.5 4.2 3.9 1.8 6.9 1.8c2.1 0 3.9 1.1 5.1 2.9 1.2-1.8 3-2.9 5.1-2.9 3 0 5.4 2.4 5.4 5.5 0 4.7-3.5 8.3-10.5 13.2Z"/></svg></a></footer>
+<dialog id="dProf"><form class="dlg sk" id="fProf"></form></dialog>
+<div id="toast" class="sk" role="status" hidden></div>
+<dialog id="dLeave"><div class="dlg sk"><h2>Leave early?</h2>
+<p><span id="leaveWho"></span> If you leave now, they'll see you left early and your streak goes back to 0.</p>
+<div class="foot"><button type="button" class="btn" id="leaveGo">I have to go</button><button type="button" class="btn hot" data-act="close">Stay and focus</button></div></div></dialog>
+<dialog id="dRep"><form class="dlg sk" id="fRep"><h2>Report <span id="repWho"></span></h2>
+<p>You'll leave this session and never be paired with them again.</p>
+<div class="reasons">
+<label><input type="radio" name="reason" value="name" required> Rude or inappropriate name</label>
+<label><input type="radio" name="reason" value="character"> Inappropriate character</label>
+<label><input type="radio" name="reason" value="spam"> Spamming reactions</label>
+<label><input type="radio" name="reason" value="other"> Something else</label></div>
+<div class="foot"><button type="button" class="btn" data-act="close">Cancel</button><button class="btn hot">Report and leave</button></div></form></dialog>
+<dialog id="dHuman"><div class="dlg sk human"><h2>Quick check</h2>
+<p>Just making sure you’re a real student, not a bot. This takes a second.</p>
+<div id="tsBox"></div><p id="tsErr" style="color:var(--red);min-height:1em;margin:8px 0 0"></p>
+<div class="foot"><span></span><button type="button" class="btn" data-act="close">Cancel</button></div></div></dialog>
+
+<script type="module" src="/js/main.js?v=1"></script>
+</body>
+</html>
